@@ -1,5 +1,6 @@
 import "server-only";
 import StartProjectButton from "./StartProjectButton";
+import StagingDeliveryControls from "./StagingDeliveryControls";
 
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { formatInNJ } from "@/lib/datetime";
@@ -421,6 +422,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
             <h2 className="mb-2 font-semibold">{heldIntents.has(detailPayment.payment_intent) ? "Test payment on hold" : "Stripe test payment"}</h2>
             <TestPaymentDetails payment={detailPayment} />
           </section>}
+          <StagingDeliveryControls leadId={detailsId} orderId={orderIdFor(detailsId)} paid={cleared.has(detailsId)} />
           <LeadCard lead={visibleLeads[0]} cleared={cleared.has(detailsId)} clearanceAvailable={clearanceAvailable} offer={offers.get(detailsId)} orderState={orders.get(orderIdFor(detailsId))} progress={progress.get(orderIdFor(detailsId))} delivery={deliveries.get(orderIdFor(detailsId))} />
         </>
       ) : (

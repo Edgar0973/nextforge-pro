@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
 import { quoteHeaders, quoteToken, tokenHash } from "@/lib/privateQuote";
-import { quoteClearance, testPaymentsEnabled } from "@/lib/quoteClearance";
+import { quoteClearance } from "@/lib/quoteClearance";
+import { stagingDeliveryOrigin } from "@/lib/stagingDelivery";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const runtime = "nodejs";
@@ -10,18 +11,16 @@ const responseHeaders = { ...quoteHeaders, "X-Content-Type-Options": "nosniff" }
 const empty = (status: number) => new Response(null, { status, headers: responseHeaders });
 
 export async function GET(request: NextRequest, context: { params: Promise<{ token: string }> }) {
-  const host = process.env.VERCEL_URL ?? "";
-  if (process.env.NF_STAGING_PRIVATE_DELIVERY !== "1" || !testPaymentsEnabled ||
-      process.env.VERCEL_ENV !== "preview" ||
-      !/^nextforge-pro-staging-[a-z0-9]+-edgardo-sotos-projects\.vercel\.app$/.test(host) ||
-      request.nextUrl.origin !== `https://${host}`) return empty(404);
+  if (request.nextUrl.origin !== stagingDeliveryOrigin()) return empty(404);
 
   const { token } = await context.params;
   if (!quoteToken.test(token)) return empty(404);
   if (!supabaseAdmin) return empty(503);
+  const hash = tokenHash(token);
   const { data: delivery, error } = await supabaseAdmin.from("nextforge_private_deliveries")
     .select("order_id,package_sha256,expires_at,nextforge_workflow_progress!inner(stage,status)")
-    .eq("token_sha256", tokenHash(token))
+    .eq("token_sha256", hash)
+    .is("revoked_at", null)
     .eq("nextforge_workflow_progress.stage", "Delivery")
     .eq("nextforge_workflow_progress.status", "approved")
     .gt("expires_at", new Date().toISOString()).maybeSingle();
@@ -40,7 +39,15 @@ export async function GET(request: NextRequest, context: { params: Promise<{ tok
 
   const body = await archive.data.arrayBuffer();
   if (createHash("sha256").update(new Uint8Array(body)).digest("hex") !== delivery.package_sha256) return empty(503);
-  if (Date.parse(delivery.expires_at) <= Date.now()) return empty(404);
+  const latest = await supabaseAdmin.from("nextforge_private_deliveries")
+    .select("token_sha256,nextforge_workflow_progress!inner(stage,status)")
+    .eq("token_sha256", hash)
+    .is("revoked_at", null)
+    .eq("nextforge_workflow_progress.stage", "Delivery")
+    .eq("nextforge_workflow_progress.status", "approved")
+    .gt("expires_at", new Date().toISOString()).maybeSingle();
+  if (latest.error) return empty(503);
+  if (!latest.data) return empty(404);
   return new Response(body, {
     headers: {
       ...responseHeaders,

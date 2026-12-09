@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.nextforge-workflow-status]
 verify_jwt = false
+
+[functions.nextforge-delivery-test]
+verify_jwt = false
