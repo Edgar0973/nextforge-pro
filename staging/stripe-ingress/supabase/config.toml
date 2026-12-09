@@ -1,0 +1,7 @@
+project_id = "nextforge-stripe-ingress"
+
+[functions.nextforge-stripe-test]
+verify_jwt = false
+
+[functions.nextforge-workflow-status]
+verify_jwt = false

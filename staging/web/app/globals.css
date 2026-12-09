@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Dark tech base palette */
+:root {
+  --background: #020617; /* slate-950 */
+  --foreground: #e5e7eb; /* slate-200/300 area */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Keep it dark even in "light" mode for consistent brand */
+    --background: #020617;
+    --foreground: #e5e7eb;
+  }
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+}
+
+/* ============================= */
+/* Global pill button styles     */
+/* ============================= */
+
+/* Base pill – text-like at rest, pill appears on hover */
+.btn-pill {
+  @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium
+    border border-transparent bg-transparent
+    text-slate-200
+    transition;
+}
+
+/* Smaller pill variant (for nav items) */
+.btn-pill-sm {
+  @apply px-3 py-1.5 text-xs;
+}
+
+/* Hover “illuminate” effect */
+.btn-pill:hover {
+  @apply border-sky-500 bg-sky-500 text-slate-950 shadow shadow-cyan-500/30;
+}
+
+
+/* NextForge shared presentation */
+.nf-shell{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.nf-header{position:sticky;top:0;z-index:50;border-bottom:1px solid #26334d;background:rgba(6,11,27,.96);backdrop-filter:blur(18px)}
+.nf-header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:82px}
+.nf-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.nf-brand-image{width:90px;height:44px;object-fit:contain}
+.nf-brand-name{font-size:16px;font-weight:750;letter-spacing:-.025em;color:#f4f7ff;white-space:nowrap}
+.nf-brand-name span{color:#a998ff}
+.nf-nav-link{display:block;padding:12px;border-radius:10px;color:#bdc9df;font-size:15px;font-weight:550}
+.nf-nav-link:hover,.nf-nav-link[aria-current="page"]{color:#98e3ff;background:#13203a}
+.nf-mobile-nav{border-top:1px solid #26334d}
+.nf-button,.nf-button-secondary{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:12px;border-radius:11px;padding:12px 19px;font-size:15px;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer;transition:background .18s,box-shadow .18s}
+.nf-button{color:#07152d;background:linear-gradient(105deg,#67d7fc,#a298ff);border:1px solid transparent}
+.nf-button:hover{box-shadow:0 5px 24px #7375ee35}
+.nf-button-secondary{color:#e8efff;border:1px solid #394766;background:#111a30}
+.nf-button-secondary:hover{background:#1a2844}
+.nf-button:disabled{opacity:.6;cursor:wait}
+.nf-footer{border-top:1px solid #26334d;background:#060b1b}
+.nf-footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#b9c7df}
+.nf-footer a:hover{color:#98e3ff}
+.nf-eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#86dcfa}
+.nf-gradient-text{background:linear-gradient(105deg,#60d8ff,#b69bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nf-service-intro{border-bottom:1px solid #23304a;background:radial-gradient(ellipse at 90% 0,#31265655,transparent 55%),#060b1b}
+.nf-service-card{display:flex;flex-direction:column;min-width:0;border:1px solid #2b3956;border-radius:18px;padding:26px;background:linear-gradient(145deg,#111c34,#0a1225)}
+.nf-cta-panel{padding:30px;border:1px solid #3a4a70;border-radius:20px;background:linear-gradient(115deg,#17203c,#0c1830)}
+.nf-quote-form{padding:30px;border:1px solid #31415f;border-radius:20px;background:linear-gradient(145deg,#101a30,#090f20)}
+.nf-quote-form label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#e5ecf8}
+.nf-quote-form label span{font-size:13px;font-weight:400;color:#aebbd1}
+.nf-quote-form input,.nf-quote-form select,.nf-quote-form textarea{box-sizing:border-box;width:100%;min-height:46px;padding:11px 13px;border:1px solid #465572;border-radius:10px;background:#0c1529;color:#f4f7ff;font:inherit;font-size:16px;color-scheme:dark}
+.nf-quote-form textarea{resize:vertical}
+.nf-quote-form input:focus,.nf-quote-form select:focus,.nf-quote-form textarea:focus{outline:2px solid #74dffd;outline-offset:2px}
+.nf-service-questions{padding:20px;border:1px solid #344562;border-radius:14px;background:#101c32}
+.nf-header a:focus-visible,.nf-header button:focus-visible,.nf-footer a:focus-visible,.nf-shell a:focus-visible,.nf-quote-form button:focus-visible{outline:3px solid #74dffd;outline-offset:4px}
+@media(max-width:767px){.nf-header-row{min-height:74px}.nf-brand-image{width:68px;height:40px}.nf-brand{gap:8px}.nf-brand-name{font-size:14px}.nf-quote-form{padding:20px}.nf-service-questions{padding:15px}.nf-cta-panel{padding:24px}}
+/* Keep the mobile toggle hidden above the mobile breakpoint. */
+@media(min-width:768px){.nf-header-row>button{display:none}}
+@media(prefers-reduced-motion:reduce){.nf-button,.nf-button-secondary{transition:none}}
+
+
+/* NextForge form refinements */
+.nf-quote-form{box-shadow:0 18px 55px rgba(0,0,0,.14)}
+.nf-quote-form input,.nf-quote-form select,.nf-quote-form textarea{
+  transition:border-color .16s,background-color .16s;
+}
+.nf-quote-form input:hover,.nf-quote-form select:hover,.nf-quote-form textarea:hover{
+  border-color:#687b9e;
+}
+.nf-quote-form input::placeholder,.nf-quote-form textarea::placeholder{
+  color:#96a6c0;opacity:1;
+}
+.nf-quote-form fieldset:disabled{opacity:.75}
+.nf-form-result{border:1px solid #344562;border-radius:12px;padding:16px;font-size:15px;line-height:1.7}
+.nf-form-result:focus{outline:2px solid #74dffd;outline-offset:3px}
+@media(max-width:480px){.nf-quote-form .nf-button{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  .nf-quote-form input,.nf-quote-form select,.nf-quote-form textarea{transition:none}
+}
+@media(max-width:767px){body:has(.nf-quote-page) .nf-header{position:static}}
