@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { findOffer, findReplacedRejectedOffer, offerTable, quoteHeaders, quoteToken, tokenHash } from "@/lib/privateQuote";
-import { quoteClearance, testPaymentsEnabled } from "@/lib/quoteClearance";
+import { quoteClearance } from "@/lib/quoteClearance";
+import { stripeCheckoutConfig } from "@/lib/stripeCheckout";
+import { liveDeliveryEnabled } from "@/lib/liveDelivery";
 
 export const runtime = "nodejs";
 type Route = { params: Promise<{ token: string }> };
@@ -41,15 +43,21 @@ export async function GET(_req: NextRequest, { params }: Route) {
         <textarea id="changes" name="changes" maxlength="1000" required aria-describedby="changes-help"></textarea>
         <button name="confirm" value="requote">Request a new quote</button></form>`}`;
   }
-  const checkoutEnabled = testPaymentsEnabled && process.env.NF_STRIPE_TEST_CHECKOUT === "1" &&
-    process.env.NF_STRIPE_TEST_SECRET_KEY?.startsWith("sk_test_");
+  const checkoutEnabled = stripeCheckoutConfig(_req.nextUrl.origin);
   if (offer.accepted_at) {
     action = "<p role='status'>Your acceptance is recorded. Work will begin after we confirm your payment.</p>";
     if (checkoutEnabled) {
-      const state = await quoteClearance(supabaseAdmin, offer.lead_id);
-      action = state === "cleared" ? "<p role='status'>Test payment received. Your project is ready for NextForge to review and start.</p>" :
+      const live = checkoutEnabled.live;
+      const payment = live ? await supabaseAdmin.rpc("nextforge_live_payment_cleared", { p_lead_id: offer.lead_id }) : null;
+      const state = payment ? (payment.error ? "unavailable" : payment.data === true ? "cleared" : "missing") :
+        await quoteClearance(supabaseAdmin, offer.lead_id);
+      action = state === "cleared" ? `<p role="status">${live ? "Payment" : "Test payment"} received. Your project is ready for NextForge to review and start.</p>` :
         state === "unavailable" ? "<p>Payment status is unavailable. Please try again later.</p>" :
-          `<p role="status">Your quote is accepted. Work begins after we confirm your payment.</p><form method="post" action="/offers/${token}/checkout"><button>Pay now (test)</button></form>`;
+        live && expires <= now ? "<p>Checkout has expired. Contact NextForge for help.</p>" :
+          `<p role="status">Your quote is accepted. Work begins after we confirm your payment.</p><form method="post" action="/offers/${token}/checkout"><button>${live ? "Pay now" : "Pay now (test)"}</button></form>`;
+      if (live && state === "cleared" && liveDeliveryEnabled(_req.nextUrl.origin)) {
+        action += `<form method="post" action="/offers/${token}/verify-email"><button>Verify delivery email</button></form>`;
+      }
     } else action += "<p>Payment is arranged separately.</p>";
   }
   if (replaced) action = "<p role='status'>This rejected quote was replaced. Review the new quote using the latest private link.</p>";

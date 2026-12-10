@@ -1,6 +1,7 @@
 import "server-only";
 import StartProjectButton from "./StartProjectButton";
 import StagingDeliveryControls from "./StagingDeliveryControls";
+import LiveDeliveryControls from "./LiveDeliveryControls";
 
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { formatInNJ } from "@/lib/datetime";
@@ -423,6 +424,8 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
             <TestPaymentDetails payment={detailPayment} />
           </section>}
           <StagingDeliveryControls leadId={detailsId} orderId={orderIdFor(detailsId)} paid={cleared.has(detailsId)} />
+          {progress.get(orderIdFor(detailsId))?.stage === "Delivery" && progress.get(orderIdFor(detailsId))?.status === "approved" &&
+            <LiveDeliveryControls leadId={detailsId} orderId={orderIdFor(detailsId)} />}
           <LeadCard lead={visibleLeads[0]} cleared={cleared.has(detailsId)} clearanceAvailable={clearanceAvailable} offer={offers.get(detailsId)} orderState={orders.get(orderIdFor(detailsId))} progress={progress.get(orderIdFor(detailsId))} delivery={deliveries.get(orderIdFor(detailsId))} />
         </>
       ) : (
