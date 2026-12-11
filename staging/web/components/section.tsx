@@ -37,7 +37,7 @@ export function Section({
               </p>
             )}
             {title && (
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 md:text-3xl">
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-50 md:text-5xl">
                 {title}
               </h2>
             )}

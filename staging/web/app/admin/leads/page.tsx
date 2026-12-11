@@ -386,7 +386,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
   const detailPayment = detailsId && paymentDetailsAvailable ? payments.get(quoteVersions.get(detailsId) ?? "") : undefined;
   const listLink = (pageNumber: number) => "/admin/leads?" + new URLSearchParams({ view, q: query, page: String(pageNumber) });
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="nf-shell py-10 md:py-16">
       <header className="mb-6">
         {sessionEnabled && (
           <form action="/api/admin/session" method="post" className="mb-4">

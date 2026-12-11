@@ -14,7 +14,9 @@ export function Footer() {
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} NextForge Pro. All rights reserved.</p>
-          <nav aria-label="Legal" className="flex gap-5">
+          <nav aria-label="Support and policies" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/support">Project support</Link>
+            <Link href="/billing">Billing</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
           </nav>

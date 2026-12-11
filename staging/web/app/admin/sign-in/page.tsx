@@ -9,7 +9,7 @@ export default async function AdminSignIn({ searchParams }: { searchParams: Prom
   const field = "mt-1 block w-full rounded-lg border border-slate-500 bg-slate-950 px-3 py-2 text-slate-100";
   return (
     <main className="mx-auto w-full max-w-md px-4 py-12">
-      <form action="/api/admin/session" method="post" className="space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-5 text-slate-100">
+      <form action="/api/admin/session" method="post" className="nf-service-card gap-4 text-slate-100">
         <h1 className="text-2xl font-semibold">Staging admin sign-in</h1>
         {failed && <p role="alert" className="text-rose-300">The username or password was incorrect.</p>}
         <label className="block font-medium">Username

@@ -1,3 +1,4 @@
+import { privatePageStyles } from "@/lib/privatePageStyles";
 import type { NextRequest } from "next/server";
 import { liveDeliveryEnabled, liveDeliveryOrigin } from "@/lib/liveDelivery";
 import { quoteHeaders, quoteToken, tokenHash } from "@/lib/privateQuote";
@@ -11,9 +12,9 @@ const reply = (status: number, body: string) => new Response(body, {
 export async function GET(req: NextRequest, context: Context) {
   const { token } = await context.params;
   if (!liveDeliveryEnabled(req.nextUrl.origin) || !quoteToken.test(token)) return reply(404, "Link unavailable.");
-  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your delivery email</title><main><h1>Confirm your delivery email</h1><p>Confirm this address so NextForge Pro can email your project download.</p><form method="post" action="/delivery/verify/${token}"><button>Confirm email address</button></form></main></html>`, {
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your delivery email</title><style>${privatePageStyles}</style><main><header><p>NextForge Pro</p><h1>Confirm your delivery email</h1></header><p>Confirm this address so NextForge Pro can email your project download.</p><form method="post" action="/delivery/verify/${token}"><button>Confirm email address</button></form></main></html>`, {
     headers: { ...quoteHeaders, "Referrer-Policy": "strict-origin", "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" },
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" },
   });
 }
 

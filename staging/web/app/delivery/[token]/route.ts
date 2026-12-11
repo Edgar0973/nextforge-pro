@@ -1,3 +1,4 @@
+import { privatePageStyles } from "@/lib/privatePageStyles";
 import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
 import { quoteHeaders, quoteToken, tokenHash } from "@/lib/privateQuote";
@@ -9,9 +10,22 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 export const runtime = "nodejs";
 
 const responseHeaders = { ...quoteHeaders, "X-Content-Type-Options": "nosniff" };
-const empty = (status: number) => new Response(null, { status, headers: responseHeaders });
+
 
 export async function GET(request: NextRequest, context: { params: Promise<{ token: string }> }) {
+  function empty(status: number) {
+    if (!request.headers?.get?.("accept")?.includes("text/html")) {
+      return new Response(null, { status, headers: responseHeaders });
+    }
+    const title = status === 404 ? "Download link unavailable" : "Download temporarily unavailable";
+    const message = status === 404
+      ? "Open the latest delivery email. If the link has expired, contact project support for help."
+      : "Please try this link again in a few minutes.";
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | NextForge Pro</title><style>${privatePageStyles}</style><main><header><p>NextForge Pro</p><h1>${title}</h1></header><p>${message}</p><a href="/support">Contact project support</a></main></html>`, {
+      status,
+      headers: { ...responseHeaders, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'" },
+    });
+  }
   const live = liveDeliveryEnabled(request.nextUrl.origin);
   if (!live && request.nextUrl.origin !== stagingDeliveryOrigin()) return empty(404);
 
