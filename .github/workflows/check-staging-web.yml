@@ -20,3 +20,26 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
+      - name: Capture desktop and phone layouts
+        shell: bash
+        run: |
+          npm run start -- --port 3100 > "$RUNNER_TEMP/nextforge-preview.log" 2>&1 &
+          site_pid=$!
+          trap 'kill "$site_pid" || true' EXIT
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3100/ -o /dev/null
+          mkdir -p "$RUNNER_TEMP/design-preview"
+          for route in home services portfolio about contact quote support billing privacy terms; do
+            path="/$route"
+            if [[ "$route" == home ]]; then path=/; fi
+            curl -fsS "http://localhost:3100$path" -o /dev/null
+            for viewport in 1440,1000 390,844; do
+              google-chrome --headless --disable-gpu --hide-scrollbars --no-sandbox --force-device-scale-factor=1 \
+                --window-size="$viewport" --virtual-time-budget=1500 \
+                --screenshot="$RUNNER_TEMP/design-preview/$route-${viewport%,*}.png" "http://localhost:3100$path"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextforge-design-preview
+          path: ${{ runner.temp }}/design-preview/*.png
+          if-no-files-found: error
