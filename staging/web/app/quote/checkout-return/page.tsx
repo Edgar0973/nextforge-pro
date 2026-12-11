@@ -5,10 +5,11 @@ export const metadata = {
 
 export default function CheckoutReturn() {
   return (
-    <main className="mx-auto max-w-2xl space-y-4 px-4 py-12">
+    <main className="studio-receipt nf-shell">
       <h1 className="text-2xl font-semibold">Return to your private quote</h1>
       <p>Open the private link you received to check your quote and payment status.</p>
       <p>Work can begin once NextForge confirms payment.</p>
+      <a className="studio-link" href="/billing">Ask a billing question →</a>
     </main>
   );
 }

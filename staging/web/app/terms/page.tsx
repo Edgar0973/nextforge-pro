@@ -6,11 +6,11 @@ export default function TermsPage() {
       <Section
         eyebrow="Legal"
         title="Terms of Service"
-        kicker="Plain-language terms for working with Next Forge Pro."
+        kicker="Plain-language terms for working with NextForge Pro."
       >
-        <div className="space-y-4 text-sm text-slate-200 md:text-base">
+        <div className="studio-reading">
           <p>
-            All design work is provided by Next Forge Pro (Edgardo Lopez) on a
+            All design work is provided by NextForge Pro (Edgardo Lopez) on a
             project or retainer basis as agreed in writing (proposal, email, or
             signed contract).
           </p>
@@ -34,7 +34,7 @@ export default function TermsPage() {
           </p>
           <p>
             All ordinary project, billing, support, and service communications are handled by
-            email. Brevo provides that email delivery. Next Forge Pro does not send text messages.
+            email. Brevo provides that email delivery. NextForge Pro does not send text messages.
           </p>
           <p>
             Questions? Reach out at{" "}

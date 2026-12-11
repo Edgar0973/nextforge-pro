@@ -8,7 +8,7 @@ export const metadata = {
 export default function Page() {
   return (
     <div className="nf-shell py-14 md:py-20">
-      <div className="max-w-3xl">
+      <div className="studio-form-layout">
         <header>
           <p className="nf-eyebrow">Support</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-50 md:text-5xl">

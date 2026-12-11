@@ -11,10 +11,10 @@ export default function AboutPage() {
       <header className="max-w-3xl">
         <p className="nf-eyebrow">About NextForge Pro</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-50 md:text-5xl">
-          Practical digital solutions.
+          How we work
           <br />
           <span className="nf-gradient-text">
-            A clear, collaborative process.
+            with your business.
           </span>
         </h1>
         <p className="mt-6 text-lg leading-8 text-slate-300">

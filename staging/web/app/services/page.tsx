@@ -40,8 +40,8 @@ export default function ServicesPage() {
         <div className="nf-shell py-14 md:py-20">
           <p className="nf-eyebrow">Services</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-slate-50 md:text-5xl">
-            The right digital solution.<br />
-            <span className="nf-gradient-text">Built around your business.</span>
+            Websites, apps, and
+            <span className="nf-gradient-text"> digital services.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
             Launch something new, improve what you have, or get help deciding what comes next.

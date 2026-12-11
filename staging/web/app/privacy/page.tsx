@@ -6,11 +6,11 @@ export default function PrivacyPage() {
       <Section
         eyebrow="Legal"
         title="Privacy Policy"
-        kicker="How Next Forge Pro collects, uses, and protects your information."
+        kicker="How NextForge Pro collects, uses, and protects your information."
       >
-        <div className="space-y-4 text-sm text-slate-200 md:text-base">
+        <div className="studio-reading">
           <p>
-            This site is operated by Next Forge Pro (Edgardo Lopez). I collect information you provide through our forms and emails,
+            This site is operated by NextForge Pro (Edgardo Lopez). I collect information you provide through our forms and emails,
             along with basic request metadata such as IP address and browser information
             when forms are submitted.
           </p>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             We use Brevo to deliver service-related email. This requires sharing the
-            email address and message content needed to send that email. Next Forge Pro
+            email address and message content needed to send that email. NextForge Pro
             does not send text messages. Ordinary service inquiries are handled by email.
           </p>
           <p>
