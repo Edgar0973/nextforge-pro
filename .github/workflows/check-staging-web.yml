@@ -1,0 +1,22 @@
+name: Check staging website
+on:
+  push:
+    branches: [staging/workflow-payments-delivery]
+    paths:
+      - 'staging/web/**'
+      - '.github/workflows/check-staging-web.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: staging/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
