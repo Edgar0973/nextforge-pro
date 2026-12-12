@@ -20,7 +20,7 @@ export default function PortfolioPage() {
       <div><label htmlFor="catalog-category">Category</label><select id="catalog-category" value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{projectCatalog.map(group => <option key={group.category}>{group.category}</option>)}</select></div>
     </div>
     <p className="my-6 text-sm" role="status">{count} project types found.</p>
-    {groups.map(group => <section key={group.category} className="mb-10">
+    {groups.map(group => <section key={group.category} id={group.projects[0].id} className="mb-10 scroll-mt-24">
       <h2 className="mb-4 text-2xl font-semibold">{group.category}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {group.projects.map(project => <article key={project.id} className="nf-service-card flex flex-col items-start gap-4">
