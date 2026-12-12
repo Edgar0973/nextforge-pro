@@ -3,7 +3,7 @@ import { Buffer } from "node:buffer";
 import { createClient } from "npm:@supabase/supabase-js@2.97.0";
 
 const staging = "https://hwipimjpxvkmetbzosvy.supabase.co";
-const preview = "https://nextforge-pro-staging-i9zekww7a-edgardo-sotos-projects.vercel.app";
+const deliveryOrigin = "https://nextforge-pro-staging.vercel.app";
 const order = "nf_79bf97be28f94541a315dfc08c263f95";
 const digest = "7ac3d163405964b2de79a9f99cff0be825f82223391c1eb39719b6fade366d69";
 const reply = (status: number, message: string) => new Response(message, {
@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
         to: [{ email: "support@nextforgepro.com" }],
         replyTo: { email: "support@nextforgepro.com" },
         subject: "[Staging test] Your NextForge Pro delivery is ready",
-        textContent: `Download your approved test package: ${preview}/delivery/${token}\n\nThis link expires within 24 hours of issue.`,
+        textContent: `Download your approved test package: ${deliveryOrigin}/delivery/${token}\n\nThis link expires within 24 hours of issue.`,
       }),
     });
     accepted = response.status === 201;
