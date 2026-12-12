@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { Section } from "@/components/section";
 
 const services = [
   {
     type: "website", title: "Websites",
-    description: "A clear, responsive home for your business, designed to turn interest into enquiries.",
+    description: "A clear, responsive home for your business, designed to turn interest into inquiries.",
     detail: "Marketing sites, landing pages, and redesigns.",
   },
   {
@@ -44,14 +45,16 @@ export default function ServicesPage() {
             <span className="nf-gradient-text"> digital services.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Launch something new, improve what you have, or get help deciding what comes next.
+            Launch a new project, improve an existing product, or explore our development capabilities.
           </p>
+          <Link href="/portfolio" className="nf-button-secondary mt-6">Browse all project types</Link>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {services.map(service => (
               <article key={service.type} className="nf-service-card">
                 <h2 className="text-xl font-semibold text-slate-50">{service.title}</h2>
                 <p className="mt-3 text-base leading-7 text-slate-300">{service.description}</p>
                 <p className="mt-4 text-sm leading-6 text-slate-400">{service.detail}</p>
+              <Link className="nf-button-secondary mt-4" href={"/quote?service=" + service.type}>Request a quote</Link>
 
               </article>
             ))}
@@ -114,7 +117,7 @@ export default function ServicesPage() {
             </p>
             <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-300">
               <li>• Dedicated design hours each month</li>
-              <li>• Async collaboration via Slack/Notion</li>
+              <li>• Project communication by email</li>
               <li>• Design reviews &amp; iterations on live product</li>
               <li>• Priority scheduling for urgent updates</li>
             </ul>
