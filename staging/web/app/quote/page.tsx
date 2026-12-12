@@ -1,4 +1,5 @@
 import QuoteForm from "./QuoteForm";
+import { allProjects } from "@/lib/project-catalog";
 
 export const metadata = {
   title: "Request a project quote – NextForge Pro",
@@ -8,10 +9,11 @@ export const metadata = {
 export default async function QuotePage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string | string[] }>;
+  searchParams: Promise<{ service?: string | string[]; project?: string | string[] }>;
 }) {
   const params = await searchParams;
   const service = typeof params.service === "string" ? params.service : "";
+  const project = allProjects.find(item => item.id === params.project);
   return (
     <div className="nf-shell nf-quote-page py-8 md:py-16">
       <div className="studio-form-layout">
@@ -22,7 +24,7 @@ export default async function QuotePage({
           Tell us what you’d like to build so we can recommend an approach and estimate the cost.
         </p>
         </header>
-        <QuoteForm key={service} initialService={service} />
+        <QuoteForm key={`${service}:${project?.id ?? ""}`} initialService={service} initialProject={project?.title ?? ""} />
       </div>
     </div>
   );
