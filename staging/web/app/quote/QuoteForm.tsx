@@ -41,7 +41,7 @@ const questions: Record<string, { label: string; hint: string }[]> = {
   ],
 };
 
-export default function QuoteForm({ initialService = "" }: { initialService?: string }) {
+export default function QuoteForm({ initialService = "", initialProject = "" }: { initialService?: string; initialProject?: string }) {
   const [projectType, setProjectType] = useState(
     services.some(([value]) => value === initialService) ? initialService : ""
   );
@@ -71,7 +71,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
       const answer = value("serviceAnswer" + index);
       return answer ? [prompt.label + ": " + answer] : [];
     });
-    const details = [summary, ...answers].join("\n\n");
+    const details = [summary, ...(initialProject ? ["Selected project: " + initialProject] : []), ...answers].join("\n\n");
 
     if (details.length > 10000) {
       setStatus("error");
@@ -135,6 +135,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
         Enter your name, email, and a short description of your project.
       </p>
 
+      {initialProject && <p className="mb-4 text-sm">Selected project: <strong>{initialProject}</strong></p>}
       <fieldset disabled={status === "submitting"} className="min-w-0 space-y-6">
         <legend className="sr-only">Project quote request</legend>
         <div className="grid gap-5 md:grid-cols-2">
@@ -150,7 +151,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
         </div>
         <div>
           <label htmlFor="details">Tell us about your project <span>(required)</span></label>
-          <textarea id="details" name="details" required rows={4} maxLength={10000}
+          <textarea id="details" name="details" required defaultValue={initialProject ? `I am interested in ${initialProject.toLowerCase()}. ` : ""} rows={4} maxLength={10000}
             aria-describedby="details-help" />
           <p id="details-help" className="mt-2 text-sm leading-6 text-slate-300">
             Example: I need a five-page website for my bakery so customers can see the menu and request catering.
