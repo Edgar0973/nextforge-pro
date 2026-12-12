@@ -2,7 +2,7 @@ import ContactForm from "./ContactForm";
 
 export const metadata = {
   title: "Contact | NextForge Pro",
-  description: "For general questions and enquiries, send a message below.",
+  description: "Send us a message with your general questions or inquiries.",
 };
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
             Start a conversation.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-            For general questions and enquiries, send a message below.
+            Send us a message with your general questions or inquiries.
           </p>
         </header>
         <ContactForm />
