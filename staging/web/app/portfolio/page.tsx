@@ -25,6 +25,7 @@ export default function PortfolioPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {group.projects.map(project => <article key={project.id} className="nf-service-card flex flex-col items-start gap-4">
           <h3 className="text-lg font-semibold">{project.title}</h3>
+          {projectCatalog.slice(0,4).some(g => g.category === group.category) && <><p className="text-sm text-slate-300">Shared interactive category prototype</p><Link className="nf-button" href={"/portfolio/demo/" + project.id}>Try interactive demo</Link></>}
           <Link className="nf-button-secondary mt-auto" href={"/quote?service=other&project=" + encodeURIComponent(project.id)}>Request a quote</Link>
         </article>)}
       </div>
