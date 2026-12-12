@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProjectStudies } from "@/components/project-studies";
+import { projectCatalog, allProjects } from "@/lib/project-catalog";
 
 export default function HomePage() {
   return (
@@ -8,7 +8,7 @@ export default function HomePage() {
         <div className="nf-shell studio-hero-inner">
           <div>
             <h1>Websites and apps for <em>growing businesses.</em></h1>
-            <p>Give customers a clear way to book a service, explore your work, or buy from you. NextForge Pro designs and builds around the way your business runs.</p>
+            <p>From online stores and subscription apps to marketplaces, social platforms and custom business software, we design and build around your project requirements.</p>
             <div className="studio-actions">
               <Link href="/quote" className="nf-button">Request a quote</Link>
               <Link href="/services" className="nf-button-secondary">Explore services</Link>
@@ -19,9 +19,9 @@ export default function HomePage() {
       </section>
       <section className="nf-shell studio-section">
         <h2>What could your project look like?</h2>
-        <p className="studio-intro">Explore three design concepts for everyday business needs.</p>
-        <ProjectStudies />
-        <Link href="/portfolio" className="studio-link">Explore the portfolio →</Link>
+        <p className="studio-intro">Explore {allProjects.length} project types across {projectCatalog.length} categories.</p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{projectCatalog.map(group => <Link key={group.category} href={"/portfolio#" + group.projects[0].id} className="nf-service-card block"><h3 className="text-lg font-semibold">{group.category}</h3><p className="mt-2 text-sm">{group.projects.length} project types</p></Link>)}</div>
+        <Link href="/portfolio" className="studio-link">Browse all project types →</Link>
       </section>
       <section className="studio-band">
         <div className="nf-shell studio-section">
